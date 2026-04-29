@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUCA Student Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ LOGIN PAGE ═══════════════════════════════════════ -->
+  <div id="login-page" class="login-page">
+    <div class="aurora">
+      <div class="aurora-blob aurora-blob-1"></div>
+      <div class="aurora-blob aurora-blob-2"></div>
+      <div class="aurora-blob aurora-blob-3"></div>
+      <div class="aurora-blob aurora-blob-4"></div>
+    </div>
+    <div class="login-card" id="login-card">
+
+      <!-- Brand -->
+      <div class="login-logo">
+        <div class="login-logo-icon"><i class="fas fa-wallet"></i></div>
+        <h1>AUCA Wallet</h1>
+        <p>Your Digital Campus Payment System</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="lc-tabs">
+        <button class="lc-tab active" data-tab="login"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="lc-tab" data-tab="register"><i class="fas fa-user-plus"></i> Register</button>
+        <button class="lc-tab lc-tab-admin" data-tab="admin"><i class="fas fa-user-shield"></i> Admin</button>
+      </div>
+
+      <!-- ── LOGIN PANEL ── -->
+      <div id="panel-login" class="lc-panel active">
+        <form id="login-form" autocomplete="off">
+          <div class="field-group">
+            <label>Student Number</label>
+            <div class="field-box">
+              <i class="fas fa-id-card field-icon"></i>
+              <input id="inp-student-number" type="text" placeholder="e.g. STU001" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>PIN</label>
+            <div class="field-box">
+              <i class="fas fa-lock field-icon"></i>
+              <input id="inp-pin" type="password" placeholder="Enter your 4–6 digit PIN" maxlength="6" required />
+              <button type="button" id="toggle-pin" class="toggle-vis" tabindex="-1">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div id="login-error" class="alert-error" style="display:none"></div>
+          <button type="submit" id="login-btn" class="btn-login">
+            <span>Login to Wallet</span><i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+        <p class="switch-hint">New student? <a href="#" onclick="switchTab('register');return false">Create an account</a></p>
+      </div>
+
+      <!-- ── REGISTER PANEL ── -->
+      <div id="panel-register" class="lc-panel">
+        <form id="register-form" autocomplete="off">
+          <div class="reg-grid">
+            <div class="field-group">
+              <label>Student Number</label>
+              <div class="field-box">
+                <i class="fas fa-id-card field-icon"></i>
+                <input id="reg-snum" type="text" placeholder="e.g. STU2024001" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Full Name</label>
+              <div class="field-box">
+                <i class="fas fa-user field-icon"></i>
+                <input id="reg-name" type="text" placeholder="Your full name" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Department</label>
+              <div class="field-box field-box-select">
+                <i class="fas fa-building field-icon"></i>
+                <select id="reg-dept" required>
+                  <option value="" disabled selected>Select department</option>
+                  <option>Computer Science</option>
+                  <option>Information Technology</option>
+                  <option>Business Administration</option>
+                  <option>Engineering</option>
+                  <option>Education</option>
+                  <option>Public Health</option>
+                  <option>Law</option>
+                  <option>Social Sciences</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Year of Study</label>
+              <div class="field-box field-box-select">
+                <i class="fas fa-graduation-cap field-icon"></i>
+                <select id="reg-year" required>
+                  <option value="" disabled selected>Select year</option>
+                  <option>Year 1</option>
+                  <option>Year 2</option>
+                  <option>Year 3</option>
+                  <option>Year 4</option>
+                  <option>Postgraduate</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Create PIN</label>
+              <div class="field-box">
+                <i class="fas fa-lock field-icon"></i>
+                <input id="reg-pin" type="password" placeholder="4–6 digits only" maxlength="6" required />
+                <button type="button" class="toggle-vis" onclick="toggleField('reg-pin',this)" tabindex="-1">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Confirm PIN</label>
+              <div class="field-box">
+                <i class="fas fa-lock field-icon"></i>
+                <input id="reg-pin2" type="password" placeholder="Repeat PIN" maxlength="6" required />
+              </div>
+            </div>
+          </div>
+          <div id="reg-error" class="alert-error" style="display:none"></div>
+          <div id="reg-success" class="alert-success" style="display:none"></div>
+          <button type="submit" id="reg-btn" class="btn-login" style="background:var(--grad-green)">
+            <span>Create My Wallet</span><i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+        <p class="switch-hint">Already have an account? <a href="#" onclick="switchTab('login');return false">Sign in</a></p>
+      </div>
+
+      <!-- ── ADMIN PANEL ── -->
+      <div id="panel-admin" class="lc-panel">
+        <div class="admin-banner">
+          <i class="fas fa-user-shield"></i>
+          <div>
+            <strong>Admin Access</strong>
+            <p>Manage student wallet accounts</p>
+          </div>
+        </div>
+
+        <!-- Unlock Account -->
+        <div class="admin-section">
+          <div class="admin-section-title"><i class="fas fa-unlock-alt"></i> Unlock Student Account</div>
+          <p class="admin-section-desc">Use this to restore access for a student locked out after 3 failed PIN attempts.</p>
+          <form id="unlock-form" autocomplete="off">
+            <div class="field-group">
+              <label>Student Number</label>
+              <div class="field-box">
+                <i class="fas fa-id-card field-icon"></i>
+                <input id="unlock-snum" type="text" placeholder="e.g. STU001" required />
+              </div>
+            </div>
+            <div id="unlock-result" class="alert-error" style="display:none"></div>
+            <div id="unlock-success" class="alert-success" style="display:none"></div>
+            <button type="submit" id="unlock-btn" class="btn-login" style="background:linear-gradient(135deg,#f97316,#f59e0b)">
+              <span>Unlock Account</span><i class="fas fa-unlock"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Info box -->
+        <div class="admin-info-box">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Student Registration</strong> is self-service via the Register tab.<br/>
+            <strong>PIN changes</strong> are done by the student from their Profile page.<br/>
+            <strong>API Docs</strong> available at <a href="/api-docs" target="_blank">/api-docs</a>.
+          </div>
+        </div>
+      </div>
+
+      <p class="login-tagline"><i class="fas fa-shield-alt"></i> Secure &bull; Fast &bull; Reliable &bull; AUCA University</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ APP SHELL ════════════════════════════════════════ -->
+  <div id="app" style="display:none">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sb-head">
+        <div class="sb-brand">
+          <div class="sb-brand-icon"><i class="fas fa-wallet"></i></div>
+          <span>AUCA Wallet</span>
+        </div>
+        <button id="sb-close" class="sb-close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="sb-nav">
+        <a class="nav-link active" data-page="dashboard">
+          <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a class="nav-link" data-page="deposit">
+          <span class="nav-icon"><i class="fas fa-plus-circle"></i></span>
+          <span class="nav-label">Deposit</span>
+        </a>
+        <a class="nav-link" data-page="pay-service">
+          <span class="nav-icon"><i class="fas fa-store"></i></span>
+          <span class="nav-label">Pay Services</span>
+        </a>
+        <a class="nav-link" data-page="transfer">
+          <span class="nav-icon"><i class="fas fa-paper-plane"></i></span>
+          <span class="nav-label">Transfer</span>
+        </a>
+        <a class="nav-link" data-page="history">
+          <span class="nav-icon"><i class="fas fa-list-alt"></i></span>
+          <span class="nav-label">History</span>
+        </a>
+        <a class="nav-link" data-page="reports">
+          <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+          <span class="nav-label">Reports</span>
+        </a>
+        <a class="nav-link" data-page="profile">
+          <span class="nav-icon"><i class="fas fa-user-circle"></i></span>
+          <span class="nav-label">Profile</span>
+        </a>
+      </nav>
+      <div class="sb-footer">
+        <div class="sb-avatar" id="sb-avatar">A</div>
+        <div class="sb-user-info">
+          <span class="sb-user-name" id="sb-user-name">Student</span>
+          <span class="sb-user-num" id="sb-user-num">STU000</span>
+        </div>
+        <button class="sb-logout" id="logout-btn" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </aside>
+    <div id="sb-overlay" class="sb-overlay"></div>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button id="menu-toggle" class="hamburger"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title" id="topbar-title">Dashboard</span>
+        <div class="topbar-right">
+          <div class="topbar-balance-pill">
+            <i class="fas fa-coins"></i>
+            <span id="topbar-balance">RWF 0.00</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <main class="pages-wrap">
+
+        <!-- ─── DASHBOARD ─── -->
+        <section id="dashboard-page" class="page active">
+          <div class="ph">
+            <div>
+              <h2 id="greeting">Good Morning!</h2>
+              <p class="ph-sub" id="dash-sub">Here's your wallet overview</p>
+            </div>
+            <div class="date-chip"><i class="fas fa-calendar-alt"></i><span id="current-date"></span></div>
+          </div>
+
+          <!-- Balance Hero -->
+          <div class="balance-hero">
+            <div class="bh-glow"></div>
+            <div class="bh-pattern"></div>
+            <div class="bh-content">
+              <div class="bh-left">
+                <p class="bh-label">Available Balance</p>
+                <div class="bh-amount" id="dash-balance">RWF 0.00</div>
+                <div class="bh-wallet-num" id="dash-wallet-num">Wallet: —</div>
+              </div>
+              <div class="bh-right">
+                <div class="bh-icon-ring"><i class="fas fa-wallet"></i></div>
+              </div>
+            </div>
+            <div class="bh-pills">
+              <button class="bh-pill" onclick="navigate('deposit')"><i class="fas fa-plus"></i>Deposit</button>
+              <button class="bh-pill" onclick="navigate('pay-service')"><i class="fas fa-store"></i>Pay</button>
+              <button class="bh-pill" onclick="navigate('transfer')"><i class="fas fa-paper-plane"></i>Send</button>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-ic ic-green"><i class="fas fa-arrow-down"></i></div>
+              <div class="stat-body"><span class="stat-lbl">Deposited</span><span class="stat-val" id="stat-deposited">RWF 0</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ic ic-red"><i class="fas fa-shopping-bag"></i></div>
+              <div class="stat-body"><span class="stat-lbl">Spent</span><span class="stat-val" id="stat-spent">RWF 0</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ic ic-orange"><i class="fas fa-paper-plane"></i></div>
+              <div class="stat-body"><span class="stat-lbl">Sent</span><span class="stat-val" id="stat-sent">RWF 0</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ic ic-blue"><i class="fas fa-inbox"></i></div>
+              <div class="stat-body"><span class="stat-lbl">Received</span><span class="stat-val" id="stat-received">RWF 0</span></div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="glass-card">
+            <div class="gc-header">
+              <h3>Recent Transactions</h3>
+              <a class="see-all-link" href="#" onclick="navigate('history');return false">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div id="recent-txns" class="txn-list">
+              <div class="empty-state"><i class="fas fa-receipt"></i><p>No transactions yet</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── DEPOSIT ─── -->
+        <section id="deposit-page" class="page">
+          <div class="ph"><div><h2>Deposit Money</h2><p class="ph-sub">Top up your wallet instantly</p></div></div>
+          <div class="form-card">
+            <div class="fc-icon" style="background:linear-gradient(135deg,#10b981,#0891b2)"><i class="fas fa-plus-circle"></i></div>
+            <h3>Add Funds</h3>
+            <form id="deposit-form">
+              <div class="preset-row">
+                <button type="button" class="preset" data-amount="5000">5,000</button>
+                <button type="button" class="preset" data-amount="10000">10,000</button>
+                <button type="button" class="preset" data-amount="20000">20,000</button>
+                <button type="button" class="preset" data-amount="50000">50,000</button>
+              </div>
+              <div class="field-group">
+                <label>Amount (RWF)</label>
+                <div class="field-box">
+                  <span class="field-prefix">RWF</span>
+                  <input id="dep-amount" type="number" placeholder="Enter amount" min="100" max="1000000" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Description <span class="opt">optional</span></label>
+                <div class="field-box"><i class="fas fa-comment field-icon"></i>
+                  <input id="dep-desc" type="text" placeholder="e.g. Monthly allowance" />
+                </div>
+              </div>
+              <div id="dep-result" class="result-box" style="display:none"></div>
+              <button type="submit" class="btn-primary w-full"><i class="fas fa-bolt"></i> Deposit Funds</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ─── PAY SERVICES ─── -->
+        <section id="pay-service-page" class="page">
+          <div class="ph"><div><h2>Pay for Services</h2><p class="ph-sub">Choose a campus service</p></div></div>
+          <div id="svc-grid" class="svc-grid"></div>
+          <div id="svc-form-wrap" class="form-card" style="display:none">
+            <div id="svc-selected-head" class="svc-selected-head"></div>
+            <form id="pay-service-form">
+              <div class="field-group">
+                <label>Amount (RWF) <span class="opt" id="svc-default-hint"></span></label>
+                <div class="field-box">
+                  <span class="field-prefix">RWF</span>
+                  <input id="svc-amount" type="number" placeholder="Leave blank for default" min="1" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Note <span class="opt">optional</span></label>
+                <div class="field-box"><i class="fas fa-comment field-icon"></i>
+                  <input id="svc-desc" type="text" placeholder="Add a note" />
+                </div>
+              </div>
+              <div id="svc-result" class="result-box" style="display:none"></div>
+              <div class="btn-row">
+                <button type="button" class="btn-ghost" onclick="cancelService()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Pay Now</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ─── TRANSFER ─── -->
+        <section id="transfer-page" class="page">
+          <div class="ph"><div><h2>Send Money</h2><p class="ph-sub">Transfer to any student instantly</p></div></div>
+          <div class="form-card">
+            <div class="fc-icon" style="background:linear-gradient(135deg,#7c3aed,#2563eb)"><i class="fas fa-paper-plane"></i></div>
+            <h3>Transfer Funds</h3>
+            <form id="transfer-form">
+              <div class="field-group">
+                <label>Recipient</label>
+                <div class="field-box"><i class="fas fa-search field-icon"></i>
+                  <input id="tr-receiver" type="text" placeholder="Student No. or Wallet No." required />
+                </div>
+                <small class="hint">Enter STU00X or wallet number</small>
+              </div>
+              <div class="field-group">
+                <label>Amount (RWF)</label>
+                <div class="field-box">
+                  <span class="field-prefix">RWF</span>
+                  <input id="tr-amount" type="number" placeholder="Enter amount" min="100" max="500000" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Note <span class="opt">optional</span></label>
+                <div class="field-box"><i class="fas fa-comment field-icon"></i>
+                  <input id="tr-desc" type="text" placeholder="Message to recipient" />
+                </div>
+              </div>
+              <div id="tr-result" class="result-box" style="display:none"></div>
+              <button type="submit" class="btn-primary w-full"><i class="fas fa-paper-plane"></i> Send Money</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ─── HISTORY ─── -->
+        <section id="history-page" class="page">
+          <div class="ph"><div><h2>Transaction History</h2><p class="ph-sub">A complete record of your activity</p></div></div>
+          <div class="history-bar">
+            <label>Show
+              <select id="hist-size" onchange="loadHistory()">
+                <option value="10">10</option><option value="20">20</option><option value="50">50</option>
+              </select>
+              entries
+            </label>
+          </div>
+          <div class="glass-card">
+            <div id="hist-list" class="txn-list">
+              <div class="loading-state"><span class="spinner"></span><p>Loading…</p></div>
+            </div>
+            <div class="pagination" id="hist-pagination">
+              <button id="pg-prev" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i></button>
+              <span id="pg-info">Page 1</span>
+              <button id="pg-next" onclick="changePage(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── REPORTS ─── -->
+        <section id="reports-page" class="page">
+          <div class="ph"><div><h2>Reports & Analytics</h2><p class="ph-sub">Financial insights at a glance</p></div></div>
+
+          <div class="report-filter glass-card">
+            <div class="field-group-inline">
+              <label>From</label><input type="date" id="rpt-from" />
+            </div>
+            <div class="field-group-inline">
+              <label>To</label><input type="date" id="rpt-to" />
+            </div>
+            <button class="btn-primary btn-sm" onclick="loadReports()"><i class="fas fa-filter"></i> Apply</button>
+          </div>
+
+          <div class="glass-card">
+            <div class="gc-header"><h3><i class="fas fa-calendar-day"></i> Today's Summary</h3></div>
+            <div id="daily-summary" class="daily-summary-grid"></div>
+          </div>
+
+          <div class="report-two-col">
+            <div class="glass-card">
+              <div class="gc-header"><h3><i class="fas fa-balance-scale"></i> Deposits vs Payments</h3></div>
+              <div id="dvp-wrap"></div>
+            </div>
+            <div class="glass-card">
+              <div class="gc-header"><h3><i class="fas fa-tags"></i> Service Breakdown</h3></div>
+              <div id="svc-breakdown"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── PROFILE ─── -->
+        <section id="profile-page" class="page">
+          <div class="ph"><div><h2>My Profile</h2><p class="ph-sub">Account information & settings</p></div></div>
+          <div class="profile-layout">
+            <div class="profile-hero glass-card">
+              <div class="profile-big-avatar" id="profile-big-av">A</div>
+              <h3 id="profile-name">Student Name</h3>
+              <p id="profile-snum" class="profile-snum">STU000</p>
+              <span id="profile-dept" class="dept-badge">Department</span>
+            </div>
+            <div class="glass-card profile-info-card">
+              <div class="gc-header"><h3>Account Details</h3></div>
+              <div id="profile-details" class="profile-details-list"></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="gc-header"><h3><i class="fas fa-key"></i> Change PIN</h3></div>
+            <form id="change-pin-form" class="pin-form">
+              <div class="pin-grid">
+                <div class="field-group">
+                  <label>Current PIN</label>
+                  <div class="field-box"><i class="fas fa-lock field-icon"></i>
+                    <input id="cur-pin" type="password" placeholder="Current PIN" maxlength="6" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>New PIN</label>
+                  <div class="field-box"><i class="fas fa-key field-icon"></i>
+                    <input id="new-pin" type="password" placeholder="4–6 digits" maxlength="6" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label>Confirm New PIN</label>
+                  <div class="field-box"><i class="fas fa-key field-icon"></i>
+                    <input id="conf-pin" type="password" placeholder="Repeat new PIN" maxlength="6" />
+                  </div>
+                </div>
+              </div>
+              <div id="pin-result" class="result-box" style="display:none"></div>
+              <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Update PIN</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display:none">
+    <div class="loading-box">
+      <div class="triple-ring"></div>
+      <p>Processing…</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
